@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#155b45">
+  <title>Quran Revision Player | قرآن ریویژن پلیئر</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">۞</span>
+      <div>
+        <h1>قرآن ریویژن پلیئر</h1>
+        <p>Quran Revision & Repetition</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="surah-info">
+      <h2>سورۃ الفاتحہ</h2>
+      <p>Surah Al-Fatiha · 7 آیات</p>
+    </section>
+
+    <section class="quran-area">
+      <div id="quranText" class="quran-text">
+        قرآن مجید لوڈ ہو رہا ہے...
+      </div>
+    </section>
+
+    <section class="player-card">
+
+      <h3>پلے بیک موڈ منتخب کریں</h3>
+
+      <select id="playMode">
+        <option value="normal">Normal Play — مسلسل تلاوت</option>
+        <option value="range">Selected Range Repeat — منتخب حصہ</option>
+        <option value="ayah">Ayah by Ayah Repeat — آیت بہ آیت</option>
+        <option value="single">Single Ayah Play — ایک آیت</option>
+      </select>
+
+      <div id="rangeSettings">
+        <div class="field">
+          <label for="startAyah">ابتدائی آیت</label>
+          <input type="number" id="startAyah" min="1" max="7" value="1">
+        </div>
+
+        <div class="field">
+          <label for="endAyah">آخری آیت</label>
+          <input type="number" id="endAyah" min="1" max="7" value="7">
+        </div>
+
+        <div class="field">
+          <label for="repeatCount">تکرار کی تعداد</label>
+          <input type="number" id="repeatCount" min="1" value="5">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="speed">تلاوت کی رفتار</label>
+        <select id="speed">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="1.75">1.75x</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="volume">آواز کی مقدار</label>
+        <input type="range" id="volume" min="0" max="1" step="0.05" value="1">
+      </div>
+
+      <div class="controls">
+        <button id="playBtn" type="button">▶ چلائیں</button>
+        <button id="pauseBtn" type="button">Ⅱ روکیں</button>
+        <button id="stopBtn" type="button">■ بند کریں</button>
+      </div>
+
+      <p id="status">تلاوت شروع کرنے کے لیے چلائیں دبائیں۔</p>
+
+      <audio id="quranAudio" preload="metadata">
+        <source src="audio/fatiha-ayub.mp3" type="audio/mpeg">
+      </audio>
+
+    </section>
+
+    <footer>
+      <p>قرآن مجید کی یاد دہانی اور تکرار کے لیے</p>
+      <p>Quran Revision Player</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
